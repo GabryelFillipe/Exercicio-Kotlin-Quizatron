@@ -58,8 +58,10 @@ fun QuestionCard(
                 for(option in question.options){
                     AnswerOption(
                         alternative = option.text,
-                        isCorrect =option.isCorrect,
-                        onOptionSelected = { quizScreenViewModel.nextQuestion(question.id)}
+                        isCorrect = option.isCorrect,
+                        onOptionSelected = {
+                            quizScreenViewModel.nextQuestion(question.id)
+                        }
                     )
                 }
             }

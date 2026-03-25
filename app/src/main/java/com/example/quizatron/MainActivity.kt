@@ -37,12 +37,12 @@ class MainActivity : ComponentActivity() {
                         exitTransition = {
                             slideOutOfContainer(
                                 towards = AnimatedContentTransitionScope.SlideDirection.Left,
-                                animationSpec = tween (2000)
-                            ) + fadeOut(animationSpec = tween(2000))
+                                animationSpec = tween (1000)
+                            ) + fadeOut(animationSpec = tween(1000))
                         },
                         enterTransition = {
                             slideIntoContainer(towards = AnimatedContentTransitionScope.SlideDirection.Right,
-                                animationSpec = tween (2000)) + fadeIn(animationSpec = tween(500))
+                                animationSpec = tween (1000)) + fadeIn(animationSpec = tween(500))
                         }
                     ){
                         composable(

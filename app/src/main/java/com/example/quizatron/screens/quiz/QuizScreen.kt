@@ -69,7 +69,7 @@ fun QuizScreen(
                 fontWeight = FontWeight.Bold
             )
         }
-        QuestionCard(question, QuizScreenViewModel())
+        QuestionCard(question, quizScreenViewModel)
 
     }
 }

@@ -37,7 +37,7 @@ fun AnswerOption(
         onClick = {
             if (!isSelected) {
                 isSelected = true
-                onOptionSelected(isSelected)
+                onOptionSelected(isCorrect)
             }
 
         },
