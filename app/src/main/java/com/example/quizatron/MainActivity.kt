@@ -4,17 +4,22 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.quizatron.screens.main.MainScreen
 import com.example.quizatron.screens.quiz.QuizScreen
 import com.example.quizatron.screens.quiz.QuizScreenViewModel
 import com.example.quizatron.ui.theme.QuizatronTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,10 +28,42 @@ class MainActivity : ComponentActivity() {
         setContent {
             QuizatronTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    QuizScreen(
-                        modifier = Modifier.padding(innerPadding),
-                        quizScreenViewModel = QuizScreenViewModel()
-                    )
+                    val navController = rememberNavController()
+
+     
+                    NavHost(
+                        navController = navController,
+                        startDestination = "main",
+                        exitTransition = {
+                            slideOutOfContainer(
+                                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                                animationSpec = tween (2000)
+                            ) + fadeOut(animationSpec = tween(2000))
+                        },
+                        enterTransition = {
+                            slideIntoContainer(towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                                animationSpec = tween (2000)) + fadeIn(animationSpec = tween(500))
+                        }
+                    ){
+                        composable(
+                            route = "main",
+                            exitTransition = {
+                                slideOutOfContainer(
+                                    towards = AnimatedContentTransitionScope.SlideDirection.Up,
+                                    animationSpec = tween (1000))
+                            }
+                        ) { MainScreen(modifier = Modifier.padding(innerPadding), navController = navController) }
+                        composable(
+                            route = "quiz",
+                            exitTransition = {
+                                slideOutOfContainer(
+                                    towards = AnimatedContentTransitionScope.SlideDirection.Up,
+                                    animationSpec = tween (1000))
+                            }
+                        ) { QuizScreen(modifier = Modifier.padding(innerPadding), quizScreenViewModel = QuizScreenViewModel(), navController = navController) }
+                    }
+
+
                 }
             }
         }

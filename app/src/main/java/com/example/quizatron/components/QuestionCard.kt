@@ -21,12 +21,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quizatron.screens.quiz.Question
+import com.example.quizatron.screens.quiz.QuizScreenViewModel
 
 
 data class Questions(val question: String, val isCorrect: Boolean)
 @Composable
 fun QuestionCard(
-    question: Question
+    question: Question,
+    quizScreenViewModel: QuizScreenViewModel
 ) {
     Card(
         elevation = CardDefaults.cardElevation(8.dp),
@@ -54,7 +56,11 @@ fun QuestionCard(
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 for(option in question.options){
-                    AnswerOption(option.text,  option.isCorrect)
+                    AnswerOption(
+                        alternative = option.text,
+                        isCorrect =option.isCorrect,
+                        onOptionSelected = { quizScreenViewModel.nextQuestion(question.id)}
+                    )
                 }
             }
 

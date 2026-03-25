@@ -53,6 +53,7 @@ class QuizScreenViewModel: ViewModel() {
         private val _currentQuestion = mutableStateOf(questionsList[0])
         val currentQuestion: State<Question> = _currentQuestion
 
-        fun nextQuestion() {
+        fun nextQuestion( indice: Int) {
+            _currentQuestion.value = questionsList[indice]
         }
     }
