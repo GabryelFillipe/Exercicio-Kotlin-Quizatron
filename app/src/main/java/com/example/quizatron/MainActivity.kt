@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.quizatron.screens.main.MainScreen
+import com.example.quizatron.screens.quiz.QuizScreen
+import com.example.quizatron.screens.quiz.QuizScreenViewModel
 import com.example.quizatron.ui.theme.QuizatronTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,8 +23,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             QuizatronTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainScreen(
-                        modifier = Modifier.padding(innerPadding)
+                    QuizScreen(
+                        modifier = Modifier.padding(innerPadding),
+                        quizScreenViewModel = QuizScreenViewModel()
                     )
                 }
             }
