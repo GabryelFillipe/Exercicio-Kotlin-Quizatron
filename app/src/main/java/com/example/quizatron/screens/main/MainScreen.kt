@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,7 +35,14 @@ import androidx.navigation.NavController
 import com.example.quizatron.R
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier,navController: NavController) {
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+    mainScreenViewModel: MainScreenViewModel
+) {
+
+    val name by mainScreenViewModel.name
+
     Column(
         modifier = modifier.fillMaxSize()
             .background(Color(98, 219, 251)),
@@ -62,8 +70,8 @@ fun MainScreen(modifier: Modifier = Modifier,navController: NavController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = name,
+                onValueChange = {mainScreenViewModel.updateName(it)},
                 placeholder = {Text(text= "Digite seu nome para começar")},
                 label = {Text(text= "Digite seu nome para começar")},
                 modifier = Modifier.width(320.dp).height((52.dp)),
@@ -75,7 +83,7 @@ fun MainScreen(modifier: Modifier = Modifier,navController: NavController) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(
-                onClick = {navController.navigate(route = "quiz") },
+                onClick = {navController.navigate(route = "quiz/${name}") },
                 modifier = Modifier.width(320.dp),
                 border = BorderStroke(1.dp, Color.Black),
                 colors = ButtonDefaults.buttonColors(

@@ -1,5 +1,6 @@
 package com.example.quizatron.screens.quiz
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +35,8 @@ import com.example.quizatron.components.QuestionCard
 fun QuizScreen(
     modifier: Modifier = Modifier,
     quizScreenViewModel: QuizScreenViewModel,
-    navController: NavController
+    navController: NavController,
+    name: String
 ) {
 
     val question by quizScreenViewModel.currentQuestion
@@ -54,15 +58,13 @@ fun QuizScreen(
                 .width(280.dp)
                 .height(48.dp)
                 .background(
-                    color = Color(111, 215, 163),
-                    shape = RoundedCornerShape(8.dp)
+                    color = Color(111, 215, 163), shape = RoundedCornerShape(8.dp)
                 )
-                .border(1.dp, Color.Black,shape = RoundedCornerShape(8.dp)),
+                .border(1.dp, Color.Black, shape = RoundedCornerShape(8.dp)),
             verticalAlignment = Alignment.CenterVertically
-        )
-        {
+        ) {
             Text(
-                text = "Pergunta 1 de 3",
+                text = "Pergunta ${question.id} de 3",
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
                 fontSize = 24.sp,
@@ -70,6 +72,16 @@ fun QuizScreen(
             )
         }
         QuestionCard(question, quizScreenViewModel)
-
+        if (question.id == 3) {
+            Button(
+                onClick = { navController.navigate(route = "result/${quizScreenViewModel.totalPoints.value}/${name}") },
+                modifier = Modifier.width(320.dp),
+                border = BorderStroke(1.dp, Color.Black),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(254, 223, 48),
+                    contentColor = Color.Black,
+                )
+            ) { Text("Finalizar Quiz") }
+        }
     }
 }

@@ -24,7 +24,6 @@ import com.example.quizatron.screens.quiz.Question
 import com.example.quizatron.screens.quiz.QuizScreenViewModel
 
 
-data class Questions(val question: String, val isCorrect: Boolean)
 @Composable
 fun QuestionCard(
     question: Question,
@@ -60,7 +59,10 @@ fun QuestionCard(
                         alternative = option.text,
                         isCorrect = option.isCorrect,
                         onOptionSelected = {
-                            quizScreenViewModel.nextQuestion(question.id)
+                            if (option.isCorrect) {
+                                quizScreenViewModel.addPoint(1)
+                            }
+                            quizScreenViewModel.nextQuestion()
                         }
                     )
                 }

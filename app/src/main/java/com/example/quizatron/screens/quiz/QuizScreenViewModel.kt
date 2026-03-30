@@ -3,6 +3,8 @@ package com.example.quizatron.screens.quiz
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -57,15 +59,20 @@ class QuizScreenViewModel : ViewModel() {
     val currentQuestion: State<Question> = _currentQuestion
 
     private var currentIndex = 0
-    fun nextQuestion(indice: Int) {
+
+    private val _totalPointsState = mutableStateOf(0)
+    val totalPoints: State<Int> = _totalPointsState
+    fun addPoint(point: Int){
+        _totalPointsState.value += point
+    }
+    fun nextQuestion() {
         viewModelScope.launch {
-            delay(500)
+            delay(250)
 
             if (currentIndex < questionsList.size - 1) {
                 currentIndex++
                 _currentQuestion.value = questionsList[currentIndex]
             } else {
-                //private val changeSccreen: Boolean = true
             }
         }
     }

@@ -23,7 +23,7 @@ fun AnswerOption(
     onOptionSelected: (Boolean) -> Unit,
 ) {
 
-    var isSelected by remember { mutableStateOf(false) }
+    var isSelected by remember(alternative) { mutableStateOf(false) }
 
     var backgrondColor = when{
         !isSelected -> Color.Transparent
