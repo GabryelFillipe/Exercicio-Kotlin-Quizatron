@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -65,7 +66,7 @@ class QuizScreenViewModel : ViewModel() {
     fun addPoint(point: Int){
         _totalPointsState.value += point
     }
-    fun nextQuestion() {
+    fun nextQuestion(navController: NavController, name: String) {
         viewModelScope.launch {
             delay(250)
 
@@ -73,6 +74,7 @@ class QuizScreenViewModel : ViewModel() {
                 currentIndex++
                 _currentQuestion.value = questionsList[currentIndex]
             } else {
+                navController.navigate(route = "result/${totalPoints.value}/${name}")
             }
         }
     }

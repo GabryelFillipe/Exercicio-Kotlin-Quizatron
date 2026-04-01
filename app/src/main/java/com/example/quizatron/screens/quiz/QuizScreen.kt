@@ -71,17 +71,7 @@ fun QuizScreen(
                 fontWeight = FontWeight.Bold
             )
         }
-        QuestionCard(question, quizScreenViewModel)
-        if (question.id == 3) {
-            Button(
-                onClick = { navController.navigate(route = "result/${quizScreenViewModel.totalPoints.value}/${name}") },
-                modifier = Modifier.width(320.dp),
-                border = BorderStroke(1.dp, Color.Black),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(254, 223, 48),
-                    contentColor = Color.Black,
-                )
-            ) { Text("Finalizar Quiz") }
-        }
+        QuestionCard(question, quizScreenViewModel, navController,name)
+
     }
 }

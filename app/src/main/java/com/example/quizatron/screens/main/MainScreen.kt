@@ -74,7 +74,7 @@ fun MainScreen(
                 onValueChange = {mainScreenViewModel.updateName(it)},
                 placeholder = {Text(text= "Digite seu nome para começar")},
                 label = {Text(text= "Digite seu nome para começar")},
-                modifier = Modifier.width(320.dp).height((52.dp)),
+                modifier = Modifier.width(320.dp).height((64.dp)),
                 shape = RoundedCornerShape(8.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Color.Black,

@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.example.quizatron.screens.quiz.Question
 import com.example.quizatron.screens.quiz.QuizScreenViewModel
 
@@ -27,7 +28,9 @@ import com.example.quizatron.screens.quiz.QuizScreenViewModel
 @Composable
 fun QuestionCard(
     question: Question,
-    quizScreenViewModel: QuizScreenViewModel
+    quizScreenViewModel: QuizScreenViewModel,
+    navController: NavController,
+    name: String
 ) {
     Card(
         elevation = CardDefaults.cardElevation(8.dp),
@@ -62,7 +65,7 @@ fun QuestionCard(
                             if (option.isCorrect) {
                                 quizScreenViewModel.addPoint(1)
                             }
-                            quizScreenViewModel.nextQuestion()
+                            quizScreenViewModel.nextQuestion(navController = navController, name)
                         }
                     )
                 }

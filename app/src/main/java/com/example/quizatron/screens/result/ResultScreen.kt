@@ -49,13 +49,24 @@ fun ResultScreen(
                 painter = painterResource(R.drawable.quiz),
                 modifier = Modifier.size(128.dp)
             )
-            Text(
-                text = "Bom Trabalho ${name}!",
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
-            )
+            if (points > 2){
+                Text(
+                    text = "Bom Trabalho ${name}!",
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            } else {
+                Text(
+                    text = "Melhore ${name}!",
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
             Text("Você acertou ${points} de 3 perguntas")
             Button(
                 onClick = { navController.navigate(route = "main") },
